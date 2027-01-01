@@ -10,7 +10,13 @@ Faizan-Flix is a movie website project built and maintained by **Md Faizan Anwar
 
 ## Repository contents
 
-- `Faizan-Flix-Admin-Dashboard-V40.zip` — the current admin dashboard package (V40)
+- `app/` — application code (controllers, models, services, security)
+- `admin/` — admin dashboard entry point
+- `assets/` — CSS, JavaScript and images
+- `config/` — application configuration
+- `database/` — database schema and migrations
+- `documentation/` — installation guide, changelog and test reports
+- `resources/views/` — user and admin page templates
 
 ## Maintainer
 
@@ -26,4 +32,4 @@ Actively maintained. New versions and improvements are added regularly.
 - [ ] Add screenshots of the home page and admin dashboard
 - [ ] Add setup / installation steps
 - [ ] Add a live demo link
-- [ ] Unzip the source code into the repository so visitors can browse it directly on GitHub
+- [x] Unzip the source code into the repository so visitors can browse it directly on GitHub
