@@ -1,0 +1,58 @@
+# Faizan Flix — Production Apache Configuration
+Options -Indexes -MultiViews
+ServerSignature Off
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Block access to sensitive directories
+    RewriteRule ^(app|config|database|storage|cron|vendor|tests|documentation|resources|routes)/ - [F,L,NC]
+
+    # Block dotfiles and sensitive extensions (allow manifest.json)
+    RewriteRule (^\.|/\.) - [F,L]
+    RewriteCond %{REQUEST_URI} !manifest\.json$ [NC]
+    RewriteRule \.(sql|log|bak|ini|env|sh|dist|lock|md|json)$ - [F,L,NC]
+
+    # Allow direct access to existing static assets and entry points
+    RewriteCond %{REQUEST_FILENAME} -f [OR]
+    RewriteCond %{REQUEST_FILENAME} -d
+    RewriteRule ^ - [L]
+
+    # Route everything else through index.php
+    RewriteRule ^(.*)$ index.php [QSA,L]
+</IfModule>
+
+<IfModule mod_headers.c>
+    Header unset X-Powered-By
+    # Set static-file security headers only if PHP has not already set them
+    Header setifempty X-Content-Type-Options "nosniff"
+    Header setifempty X-Frame-Options "SAMEORIGIN"
+    Header setifempty Referrer-Policy "strict-origin-when-cross-origin"
+    Header setifempty Permissions-Policy "geolocation=(), microphone=(), camera=(), payment=()"
+    Header setifempty X-XSS-Protection "0"
+</IfModule>
+
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/plain text/xml text/css text/javascript application/javascript application/json image/svg+xml
+</IfModule>
+
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType text/css "access plus 7 days"
+    ExpiresByType application/javascript "access plus 7 days"
+    ExpiresByType image/svg+xml "access plus 30 days"
+    ExpiresByType image/webp "access plus 30 days"
+    ExpiresByType image/jpeg "access plus 30 days"
+    ExpiresByType image/png "access plus 30 days"
+</IfModule>
+
+# Deny direct access to manifest.json rule override
+<Files "manifest.json">
+    Require all granted
+</Files>
+<Files "robots.txt">
+    Require all granted
+</Files>
+<Files "service-worker.js">
+    Require all granted
+</Files>

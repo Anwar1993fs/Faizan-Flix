@@ -1,0 +1,47 @@
+<?php
+declare(strict_types=1);
+
+return [
+    'csrf_token_name' => '_ff_csrf',
+    'csrf_lifetime' => 7200,
+    'session_lifetime' => 3600,
+    'session_inactivity_timeout' => 1800,
+    'remember_me_days' => 14,
+    'password_min_length' => 10,
+    'login_max_attempts' => 5,
+    'login_lockout_seconds' => 900,
+    'api_rate_limit_per_minute' => 60,
+    'public_form_rate_limit_per_hour' => 10,
+    'allowed_image_mimes' => ['image/jpeg', 'image/png', 'image/webp', 'image/gif'],
+    'allowed_image_extensions' => ['jpg', 'jpeg', 'png', 'webp', 'gif'],
+    'max_upload_bytes' => 5 * 1024 * 1024, // 5MB
+    'ssrf_blocked_cidrs' => [
+        '127.0.0.0/8',
+        '10.0.0.0/8',
+        '172.16.0.0/12',
+        '192.168.0.0/16',
+        '169.254.0.0/16',
+        '0.0.0.0/8',
+        '100.64.0.0/10',
+        '192.0.0.0/24',
+        '192.0.2.0/24',
+        '198.18.0.0/15',
+        '198.51.100.0/24',
+        '203.0.113.0/24',
+        '224.0.0.0/4',
+        '240.0.0.0/4',
+    ],
+    'csp' => [
+        "default-src 'self'",
+        "script-src 'self' 'unsafe-inline' https://www.youtube.com https://www.youtube-nocookie.com https://s.ytimg.com",
+        "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+        "font-src 'self' https://fonts.gstatic.com data:",
+        "img-src 'self' data: blob: https: http:",
+        "media-src 'self' blob: https: http:",
+        "frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com https://player.vimeo.com https:",
+        "connect-src 'self' https: http:",
+        "object-src 'none'",
+        "base-uri 'self'",
+        "frame-ancestors 'self'",
+    ],
+];

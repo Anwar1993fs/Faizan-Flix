@@ -1,0 +1,340 @@
+/* ==========================================================================
+   Code.XR Glassy Login Form v3 — Matched to Netflix Cinematic Pro Palette
+   Primary: Black (#030303/#080808/#141414) + Red (#E50914/#FF202D/#FF5964) + White
+   Strictly scoped to authentication pages (.ff-auth-page).
+   ========================================================================== */
+.ff-auth-page {
+  color-scheme: dark;
+
+  --auth-black: #030303;
+  --auth-midnight: #080808;
+  --auth-steel: #141414;
+
+  --auth-primary: #e50914;
+  --auth-primary-light: #ff5964;
+  --auth-primary-hover: #ff202d;
+  --auth-primary-dark: #b20710;
+
+  --auth-white: #ffffff;
+  --auth-muted: #b3b3b3;
+
+  --auth-glass: rgba(18, 10, 10, 0.48);
+  --auth-input: rgba(10, 10, 10, 0.55);
+  --auth-border: rgba(255, 100, 110, 0.30);
+
+  --auth-gradient: linear-gradient(180deg, #ff5964 0%, #ff202d 35%, #e50914 70%, #b20710 100%);
+  --auth-glow: 0 0 24px rgba(229, 9, 20, 0.30);
+  --auth-glow-strong: 0 0 40px rgba(229, 9, 20, 0.45);
+  --auth-blur: 18px;
+  --auth-cut: 32px;
+  --auth-duration: 700ms;
+  --auth-easing: cubic-bezier(0.22, 1, 0.36, 1);
+
+  min-height: 100dvh;
+  margin: 0;
+  padding: 20px;
+  display: grid;
+  place-items: center;
+  background-color: var(--auth-black);
+  background-image: url("../images/auth-metallic-waves.svg?v=4.2.2");
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  color: var(--auth-white);
+  font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  overflow-x: hidden;
+}
+
+.ff-auth-stage {
+  position: relative;
+  width: min(420px, calc(100vw - 32px));
+  display: grid;
+  place-items: center;
+}
+
+/* Angular Cut-Corner Glass Card */
+.ff-auth-card {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  padding: 36px 32px 30px;
+  box-sizing: border-box;
+  overflow: visible;
+}
+
+.ff-auth-card-surface {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background: var(--auth-glass);
+  clip-path: polygon(
+    var(--auth-cut) 0,
+    100% 0,
+    100% calc(100% - var(--auth-cut)),
+    calc(100% - var(--auth-cut)) 100%,
+    0 100%,
+    0 var(--auth-cut)
+  );
+  backdrop-filter: blur(var(--auth-blur)) saturate(135%);
+  -webkit-backdrop-filter: blur(var(--auth-blur)) saturate(135%);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.12),
+    inset 0 -1px 1px rgba(229, 9, 20, 0.14);
+}
+.ff-auth-card-surface::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255, 89, 100, 0.10) 0%, transparent 45%, rgba(131, 16, 16, 0.08) 100%);
+  pointer-events: none;
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .ff-auth-card-surface { background: rgba(16, 10, 10, 0.94); }
+}
+
+/* Continuous Reflective SVG Outline */
+.ff-auth-card-border {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  pointer-events: none;
+  filter: drop-shadow(0 0 14px rgba(229, 9, 20, 0.28));
+}
+
+/* Red Geometric Glass Fragments */
+.ff-auth-fragment {
+  position: absolute;
+  width: 36px;
+  height: 36px;
+  background: linear-gradient(135deg, rgba(255, 89, 100, 0.38), rgba(178, 7, 16, 0.08));
+  border: 1px solid rgba(255, 120, 130, 0.40);
+  border-radius: 5px;
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.20),
+    0 0 18px rgba(229, 9, 20, 0.25);
+  backdrop-filter: blur(8px);
+  pointer-events: none;
+  z-index: 2;
+  transition: transform 360ms var(--auth-easing), opacity 280ms ease;
+}
+.ff-auth-fragment--tl { top: -10px; left: -10px; transform: rotate(45deg); }
+.ff-auth-fragment--br { bottom: -10px; right: -10px; transform: rotate(45deg); }
+
+/* Headings & Typography */
+.ff-auth-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--auth-primary-light);
+  margin-bottom: 10px;
+}
+.ff-auth-title {
+  margin: 0 0 6px;
+  font-size: 1.55rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--auth-white);
+}
+.ff-auth-title span { color: var(--auth-primary); }
+.ff-auth-sub {
+  margin: 0 0 22px;
+  font-size: 0.84rem;
+  color: var(--auth-muted);
+}
+
+/* Form Views */
+.ff-auth-view { display: none; position: relative; z-index: 1; }
+.ff-auth-view.is-active { display: block; }
+
+.ff-auth-field { margin-bottom: 14px; }
+.ff-auth-label {
+  display: block;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--auth-muted);
+  margin-bottom: 6px;
+  letter-spacing: 0.02em;
+}
+.ff-auth-input-wrap { position: relative; }
+.ff-auth-input {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 44px;
+  padding: 11px 14px;
+  background: var(--auth-input);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 6px;
+  box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.28);
+  font: inherit;
+  font-size: 0.9rem;
+  transition: border-color 200ms, box-shadow 200ms, background-color 200ms;
+}
+.ff-auth-input:focus {
+  outline: none;
+  border-color: rgba(229, 9, 20, 0.85);
+  box-shadow: 0 0 0 3px rgba(229, 9, 20, 0.16), 0 0 14px rgba(229, 9, 20, 0.22);
+  background: rgba(16, 10, 10, 0.82);
+}
+.ff-auth-input::placeholder { color: #8c8c8c; }
+.ff-auth-input:-webkit-autofill {
+  -webkit-text-fill-color: #fff;
+  -webkit-box-shadow: 0 0 0 40px #140b0b inset;
+}
+
+.ff-auth-pw-toggle {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: transparent;
+  border: none;
+  color: var(--auth-muted);
+  cursor: pointer;
+  padding: 6px;
+  display: inline-flex;
+  align-items: center;
+}
+.ff-auth-pw-toggle:hover { color: var(--auth-primary-light); }
+
+/* Meta Row */
+.ff-auth-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 4px 0 20px;
+  font-size: 0.8rem;
+}
+.ff-auth-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--auth-muted);
+  cursor: pointer;
+  user-select: none;
+}
+.ff-auth-check input {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+  border: 1px solid rgba(255, 120, 130, 0.42);
+  background: rgba(12, 12, 12, 0.65);
+  cursor: pointer;
+  position: relative;
+  transition: background 180ms, border-color 180ms;
+}
+.ff-auth-check input:checked {
+  background: var(--auth-primary);
+  border-color: var(--auth-primary-light);
+}
+.ff-auth-check input:checked::after {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: 1px;
+  width: 5px;
+  height: 9px;
+  border: solid #ffffff;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+.ff-auth-link {
+  background: none;
+  border: none;
+  padding: 0;
+  color: var(--auth-primary-light);
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: color 180ms;
+}
+.ff-auth-link:hover { color: #ffffff; text-decoration: underline; }
+
+/* Glossy Red Submit Button */
+.ff-auth-submit {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  min-height: 44px;
+  color: #ffffff;
+  background: var(--auth-gradient);
+  border: 1px solid rgba(255, 140, 145, 0.55);
+  border-radius: 6px;
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.35),
+    0 4px 18px rgba(229, 9, 20, 0.25);
+  font: inherit;
+  font-size: 0.92rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  transition: transform 150ms ease, box-shadow 250ms ease, filter 250ms ease;
+}
+.ff-auth-submit:hover:not(:disabled) {
+  filter: brightness(1.08);
+  box-shadow: var(--auth-glow-strong);
+}
+.ff-auth-submit:active:not(:disabled) { transform: scale(0.98); }
+.ff-auth-submit:disabled { opacity: 0.55; cursor: not-allowed; }
+
+.ff-auth-footer {
+  margin-top: 20px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.10);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  font-size: 0.75rem;
+  color: var(--auth-muted);
+}
+.ff-auth-footer svg { color: var(--auth-primary); }
+
+/* 6-Box MFA Code Input */
+.ff-mfa-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 8px;
+  margin-bottom: 18px;
+}
+.ff-mfa-digit { height: 48px; text-align: center; font-size: 1.2rem; font-weight: 700; padding: 0; }
+
+.ff-auth-alert {
+  padding: 10px 12px;
+  margin-bottom: 14px;
+  border-radius: 6px;
+  font-size: 0.82rem;
+  background: rgba(229, 9, 20, 0.16);
+  border: 1px solid rgba(229, 9, 20, 0.55);
+  color: #fecaca;
+}
+
+/* Override center toast to match dark red glass */
+.ff-auth-page .ff-toast {
+  background: rgba(14, 10, 10, 0.95);
+  border-color: rgba(229, 9, 20, 0.55);
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.72), 0 0 24px rgba(229, 9, 20, 0.25);
+}
+
+@media (max-width: 480px) {
+  .ff-auth-page { --auth-cut: 24px; padding: 14px; }
+  .ff-auth-card { padding: 28px 20px 24px; }
+  .ff-auth-fragment { width: 26px; height: 26px; }
+  .ff-mfa-grid { gap: 6px; }
+  .ff-mfa-digit { height: 42px; font-size: 1.05rem; }
+}

@@ -1,0 +1,40 @@
+/* Netflix Cinematic Pro — Black Glass & Red Video Player */
+.ff-player-shell {
+  position: relative; width: 100%; aspect-ratio: 16 / 9;
+  background: #000; border-radius: 16px; overflow: hidden;
+  border: 1px solid rgba(229, 9, 20, 0.45);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.72), var(--ff-glow-red);
+}
+.ff-player-shell.theatre { max-height: 82vh; aspect-ratio: 21 / 9; }
+.ff-player-shell video, .ff-player-shell iframe { width: 100%; height: 100%; border: none; display: block; background: #000; }
+
+.ff-player-controls {
+  position: absolute; left: 0; right: 0; bottom: 0;
+  padding: 16px 18px 14px;
+  background: linear-gradient(0deg, rgba(0, 0, 0, 0.94) 0%, rgba(0, 0, 0, 0.52) 60%, transparent 100%);
+  display: flex; flex-direction: column; gap: 8px;
+  transition: opacity 250ms ease; z-index: 5;
+}
+.ff-player-shell.idle .ff-player-controls { opacity: 0; pointer-events: none; }
+.ff-seek-bar { width: 100%; height: 6px; -webkit-appearance: none; appearance: none; background: rgba(255,255,255,0.22); border-radius: 999px; cursor: pointer; }
+.ff-seek-bar::-webkit-slider-thumb { -webkit-appearance: none; width: 14px; height: 14px; border-radius: 50%; background: #e50914; box-shadow: var(--ff-glow-red-strong); }
+
+.ff-player-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.ff-player-group { display: flex; align-items: center; gap: 6px; }
+.ff-player-btn {
+  height: 34px; min-width: 34px; padding: 0 10px;
+  border-radius: 8px; border: 1px solid #333;
+  background: rgba(20, 20, 20, 0.85); color: #fff;
+  cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
+  font-size: 0.8rem; font-weight: 600; transition: all 160ms;
+}
+.ff-player-btn:hover { background: #e50914; border-color: #e50914; }
+.ff-player-time { font-size: 0.8rem; color: #b3b3b3; font-variant-numeric: tabular-nums; }
+.ff-player-select { background: #141414; border: 1px solid #333; border-radius: 8px; padding: 4px 10px; color: #fff; font-size: 0.8rem; }
+.ff-player-watermark { position: absolute; top: 14px; right: 16px; font-size: 0.78rem; font-weight: 700; color: #fff; opacity: 0.5; pointer-events: none; z-index: 4; text-shadow: 0 2px 6px #000; }
+.ff-player-error {
+  position: absolute; inset: 0; display: none;
+  flex-direction: column; align-items: center; justify-content: center; gap: 12px;
+  background: rgba(8, 8, 8, 0.96); padding: 20px; text-align: center; z-index: 6;
+}
+.ff-player-error.show { display: flex; }

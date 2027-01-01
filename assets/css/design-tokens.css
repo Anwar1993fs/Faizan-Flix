@@ -1,0 +1,77 @@
+/* ==========================================================================
+   FAIZAN FLIX — NETFLIX CINEMATIC PRO (Template No. 02)
+   Single permanent theme: Pitch Black + Cinema Red (#e50914) + Pure White.
+   No blue/violet decorative gradients. No multi-theme switching.
+   ========================================================================== */
+:root {
+  color-scheme: dark;
+
+  --ff-primary: #e50914;
+  --ff-primary-hover: #ff202d;
+  --ff-primary-dark: #b20710;
+  --ff-deep-red: #831010;
+
+  --ff-black: #000000;
+  --ff-bg: #080808;
+  --ff-surface: #141414;
+  --ff-surface-secondary: #1c1c1c;
+  --ff-surface-hover: #242424;
+
+  --ff-white: #ffffff;
+  --ff-text: #ffffff;
+  --ff-text-secondary: #b3b3b3;
+  --ff-text-muted: #808080;
+
+  --ff-border: #333333;
+  --ff-border-red: rgba(229, 9, 20, 0.35);
+
+  --ff-glass: rgba(18, 18, 18, 0.76);
+  --ff-glass-strong: rgba(12, 12, 12, 0.94);
+  --ff-glass-light: rgba(255, 255, 255, 0.06);
+
+  --ff-gradient-primary: linear-gradient(135deg, #ff202d, #e50914, #b20710);
+  --ff-gradient-dark: linear-gradient(145deg, #1c1c1c, #080808);
+  --ff-gradient-border: linear-gradient(135deg, #ff303c, #831010, #333333);
+
+  --ff-glow-red: 0 0 20px rgba(229, 9, 20, 0.24);
+  --ff-glow-red-strong: 0 0 35px rgba(229, 9, 20, 0.40);
+  --ff-shadow: 0 12px 35px rgba(0, 0, 0, 0.45);
+
+  --ff-radius-sm: 8px;
+  --ff-radius-md: 12px;
+  --ff-radius-lg: 18px;
+  --ff-radius-xl: 24px;
+  --ff-radius-pill: 999px;
+
+  --ff-blur: 18px;
+
+  --ff-transition-fast: 150ms;
+  --ff-transition-normal: 250ms;
+  --ff-transition-slow: 400ms;
+  --ff-easing: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --ff-font: "Inter", "Noto Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --ff-font-display: "Outfit", "Inter", system-ui, sans-serif;
+
+  /* Layout */
+  --ff-header-h: 68px;
+  --ff-sidebar-w: 240px;
+  --ff-bottom-nav-h: 64px;
+  --ff-hero-h: 410px;
+  --ff-section-gap: 28px;
+  --ff-card-pad: 12px;
+
+  /* Semantic Status Only */
+  --ff-status-success: #22c55e;
+  --ff-status-error: #e50914;
+  --ff-status-warning: #f59e0b;
+
+  /* Z-Index */
+  --z-base: 1;
+  --z-sticky: 20;
+  --z-sidebar: 40;
+  --z-header: 50;
+  --z-dropdown: 70;
+  --z-modal: 100;
+  --z-toast: 10000;
+}

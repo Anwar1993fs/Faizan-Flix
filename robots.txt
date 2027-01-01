@@ -1,0 +1,12 @@
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /installer/
+Disallow: /app/
+Disallow: /config/
+Disallow: /storage/
+Disallow: /database/
+Disallow: /cron/
+Disallow: /api/admin/
+
+Sitemap: /sitemap.xml

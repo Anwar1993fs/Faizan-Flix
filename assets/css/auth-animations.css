@@ -1,0 +1,67 @@
+/* Code.XR Glassy Login Form v3 — Staged Red Energy Animations */
+
+@keyframes ff-auth-form-exit {
+  from { opacity: 1; filter: blur(0); transform: scale(1); }
+  to { opacity: 0; filter: blur(6px); transform: scale(0.96); }
+}
+
+@keyframes ff-auth-form-reveal {
+  from { opacity: 0; filter: blur(5px); transform: scale(0.98); }
+  to { opacity: 1; filter: blur(0); transform: scale(1); }
+}
+
+.ff-auth-view.is-exiting {
+  display: block;
+  pointer-events: none;
+  animation: ff-auth-form-exit 180ms cubic-bezier(0.4, 0, 1, 1) both;
+}
+.ff-auth-view.is-entering {
+  display: block;
+  animation: ff-auth-form-reveal 400ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Geometric Fragment Convergence to Center */
+.ff-auth-card.is-converging .ff-auth-fragment--tl {
+  transform: translate(175px, 185px) rotate(135deg) scale(1.25);
+  box-shadow: 0 0 28px rgba(229, 9, 20, 0.55);
+}
+.ff-auth-card.is-converging .ff-auth-fragment--br {
+  transform: translate(-175px, -185px) rotate(135deg) scale(1.25);
+  box-shadow: 0 0 28px rgba(229, 9, 20, 0.55);
+}
+
+/* Red Circular Energy Ring */
+.ff-auth-energy-ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 112px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 32, 45, 0.55);
+  box-shadow:
+    0 0 24px rgba(229, 9, 20, 0.40),
+    inset 0 0 18px rgba(255, 32, 45, 0.25);
+  transform: translate(-50%, -50%) scale(0.35);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+.ff-auth-energy-ring.is-animating {
+  animation: ff-energy-expand 650ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes ff-energy-expand {
+  0% { opacity: 0; transform: translate(-50%, -50%) scale(0.35); }
+  35% { opacity: 0.9; }
+  100% { opacity: 0; transform: translate(-50%, -50%) scale(2.55); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ff-auth-view.is-exiting,
+  .ff-auth-view.is-entering,
+  .ff-auth-energy-ring.is-animating {
+    animation-duration: 0.01ms !important;
+  }
+  .ff-auth-fragment { transition-duration: 0.01ms !important; }
+}

@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="bgBase" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#030303"/>
+      <stop offset="45%" stop-color="#0d0607"/>
+      <stop offset="100%" stop-color="#050304"/>
+    </linearGradient>
+    <radialGradient id="redGlowA" cx="18%" cy="22%" r="48%">
+      <stop offset="0%" stop-color="#e50914" stop-opacity="0.30"/>
+      <stop offset="55%" stop-color="#831010" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="redGlowB" cx="84%" cy="78%" r="46%">
+      <stop offset="0%" stop-color="#ff202d" stop-opacity="0.24"/>
+      <stop offset="50%" stop-color="#680a0f" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="steel1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1c1112" stop-opacity="0.94"/>
+      <stop offset="48%" stop-color="#2c1518" stop-opacity="0.60"/>
+      <stop offset="100%" stop-color="#0a0607" stop-opacity="0.96"/>
+    </linearGradient>
+    <linearGradient id="steel2" x1="100%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#241214" stop-opacity="0.90"/>
+      <stop offset="52%" stop-color="#11090a" stop-opacity="0.96"/>
+      <stop offset="100%" stop-color="#381418" stop-opacity="0.50"/>
+    </linearGradient>
+    <linearGradient id="edgeRed" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#e50914" stop-opacity="0"/>
+      <stop offset="35%" stop-color="#ff5964" stop-opacity="0.88"/>
+      <stop offset="65%" stop-color="#e50914" stop-opacity="0.70"/>
+      <stop offset="100%" stop-color="#b20710" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="softGlow" x="-10%" y="-20%" width="120%" height="140%">
+      <feGaussianBlur stdDeviation="5" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="1920" height="1080" fill="url(#bgBase)"/>
+  <rect width="1920" height="1080" fill="url(#redGlowA)"/>
+  <rect width="1920" height="1080" fill="url(#redGlowB)"/>
+
+  <!-- Layered diagonal metallic flowing ribbons -->
+  <path d="M-120,760 C280,540 620,900 1060,520 C1420,210 1680,380 2060,120 L2060,1200 L-120,1200 Z" fill="url(#steel1)"/>
+  <path d="M-120,760 C280,540 620,900 1060,520 C1420,210 1680,380 2060,120" fill="none" stroke="url(#edgeRed)" stroke-width="2.5" filter="url(#softGlow)"/>
+
+  <path d="M-120,300 C240,120 680,460 1120,190 C1500,-40 1760,210 2060,-20 L2060,-120 L-120,-120 Z" fill="url(#steel2)"/>
+  <path d="M-120,300 C240,120 680,460 1120,190 C1500,-40 1760,210 2060,-20" fill="none" stroke="url(#edgeRed)" stroke-width="2" opacity="0.85" filter="url(#softGlow)"/>
+
+  <path d="M-100,980 C340,760 760,1040 1240,710 C1620,450 1800,560 2060,410 L2060,1200 L-100,1200 Z" fill="#070405" opacity="0.86"/>
+  <path d="M-100,980 C340,760 760,1040 1240,710 C1620,450 1800,560 2060,410" fill="none" stroke="url(#edgeRed)" stroke-width="1.6" opacity="0.65"/>
+
+  <!-- Subtle diagonal polished steel reflection bands -->
+  <path d="M-60,520 C360,340 820,660 1320,330 C1640,120 1840,220 2060,80" fill="none" stroke="rgba(255,89,100,0.16)" stroke-width="1"/>
+  <path d="M-40,620 C420,450 900,770 1380,440 C1680,235 1860,335 2060,210" fill="none" stroke="rgba(229,9,20,0.14)" stroke-width="1"/>
+</svg>
